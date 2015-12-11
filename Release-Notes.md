@@ -4,7 +4,7 @@ See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as w
 - More authorizers: IP check, HTTP method check, profile type verification, Spring Security like security filters (cache control, Xframe...)
 - Updated CSRF protection support
 - new AnonymousClient for advanced use cases
-- Updated CAS, SAML and OpenID Connect supports
+- Updated OAuth, CAS, SAML and OpenID Connect supports
 - Customizable callback urls
 
 **v1.0.0**:
