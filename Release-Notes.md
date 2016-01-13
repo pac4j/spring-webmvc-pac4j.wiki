@@ -1,5 +1,8 @@
 See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
 
+**v1.0.2**:
+- Based on pac4j v1.8.4: improved JWT/SAML support
+
 **v1.0.1** (based on pac4j v1.8.1):
 - More authorizers: IP check, HTTP method check, profile type verification, Spring Security like security filters (cache control, Xframe...)
 - Updated CSRF protection support
