@@ -1,5 +1,13 @@
 See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
 
+**v1.1.0**:
+- Upgrade to pac4j v1.9
+- Upgrade to Java 8, Servlet 3.1
+- Multi-profiles support
+- Protection against "session fixation" attacks
+- `RequiresAuthenticationInterceptor` becomes `SecurityInterceptor`
+- Updated algorithm for the application logout
+
 **v1.0.2**:
 - Based on pac4j v1.8.4: improved JWT/SAML support
 
