@@ -1,5 +1,8 @@
 See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
 
+**v1.1.1**:
+- Upgrade to pac4j v1.9.1
+
 **v1.1.0**:
 - Upgrade to pac4j v1.9
 - Upgrade to Java 8, Servlet 3.1
