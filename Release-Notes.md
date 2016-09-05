@@ -1,4 +1,4 @@
-See the [pac4j release notes](https://github.com/pac4j/pac4j/wiki/Versions) as well.
+See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
 **v1.1.1**:
 - Upgrade to pac4j v1.9.1
