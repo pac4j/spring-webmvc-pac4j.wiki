@@ -1,5 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**1.1.2:**
+- Upgrade to pac4j v1.9.2 (improved CAS, JWT and OpenID Connect supports)
+- `CallbackController` and `ApplicationLogoutFilter` return void
+
 **v1.1.1**:
 - Upgrade to pac4j v1.9.1
 
