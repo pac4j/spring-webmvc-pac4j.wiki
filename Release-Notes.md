@@ -1,5 +1,8 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**1.1.4**:
+- Upgrade to pac4j v1.9.4 (security fix)
+
 **1.1.3:**
 - Upgrade to pac4j v1.9.3
 
