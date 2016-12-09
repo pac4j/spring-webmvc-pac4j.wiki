@@ -1,5 +1,10 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**2.0.0**:
+
+- Upgrade to pac4j v2.0.0
+- `ApplicationLogoutController` becomes `LogoutController` and handles both application and identity provider logouts
+
 **1.1.4**:
 - Upgrade to pac4j v1.9.4 (security fix)
 
