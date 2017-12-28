@@ -1,5 +1,10 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**2.2.0**:
+
+- Upgrade to Spring v5
+- Upgrade to pac4j v2.2.1
+
 **2.1.0**:
 
 - Upgrade to pac4j v2.1
