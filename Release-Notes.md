@@ -1,5 +1,10 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**4.0.0**:
+- Upgrade to pac4j v3.3.0
+- The `RequireAnyRole` and `RequireAllRoles` annotations can be used to check the user roles
+- The `WebSecurityHelper` and `RestSecurityHelper` components can be used to get the authenticated user profiles and check the user roles
+
 **3.1.0**:
 - Upgrade to pac4j v3.2.0
 
