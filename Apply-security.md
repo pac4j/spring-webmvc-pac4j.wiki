@@ -1,4 +1,4 @@
-## 1) Protect URLs via the `SecurityInterceptor`
+## 1) Protect URLs with the `SecurityInterceptor`
 
 You can protect (authentication + authorizations) the URLs of your Spring application by using the `SecurityInterceptor` and defining the appropriate mapping. It has the following behaviour:
 
