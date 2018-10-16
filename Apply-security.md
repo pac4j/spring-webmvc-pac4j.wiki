@@ -97,7 +97,7 @@ With the injected helper, you can:
 - check if the user has the appropriate roles using either the `requireAnyRole` method or the `requireAllRoles` method.
 
 
-## 3) Check the user roles via the `RequireAnyRole` and the `RequireAllRoles` annotations
+## 3) Check the user roles via the `@RequireAnyRole` and the `@RequireAllRoles` annotations
 
 First, you must register the annotations and the helpers components:
 
