@@ -1,6 +1,6 @@
-## Protect URLs (`SecurityInterceptor`) 
+## 1) Protect URLs via the `SecurityInterceptor`
 
-You can protect (authentication + authorizations) the urls of your Spring application by using the `SecurityInterceptor` and defining the appropriate mapping. It has the following behaviour:
+You can protect (authentication + authorizations) the URLs of your Spring application by using the `SecurityInterceptor` and defining the appropriate mapping. It has the following behaviour:
 
 1) If the HTTP request matches the `matchers` configuration (or no `matchers` are defined), the security is applied. Otherwise, the user is automatically granted access.
 
@@ -63,9 +63,8 @@ public class SecurityConfig extends WebMvcConfigurerAdapter {
 
 ```
 
-## Use helpers (`WebSecurityHelper` / `RestSecurityHelper`)
 
-You can also use the `spring-webmvc-pac4j` helpers to get the current profile(s) or check authorizations.
+## 2) Check the user roles using the `WebSecurityHelper` or the `RestSecurityHelper`
 
 First, you must register the helpers components:
 
@@ -95,14 +94,12 @@ private RestSecurityHelper restSecurityHelper;
 
 With the injected helper, you can:
 - check if the user is authenticated using the `isAuthenticated` method
-- check if the user has the appropriate roles using either the `requireAnyRole` method or the `requireAllRoles` method
-- get the profiles of the authenticated user via the `getProfile` or `getProfiles` methods.
+- check if the user has the appropriate roles using either the `requireAnyRole` method or the `requireAllRoles` method.
 
-## Use annotations (`RequireAnyRole` / `RequireAllRoles`)
 
-You can use the `spring-webmvc-pac4j` annotations to check if the user has the appropriate roles.
+## 3) Check the user roles via the `RequireAnyRole` and the `RequireAllRoles` annotations
 
-First, you must register the annotations and helpers components:
+First, you must register the annotations and the helpers components:
 
 ```java
 @ComponentScan(basePackages = { "org.pac4j.springframework.annotation", "org.pac4j.springframework.helper" })
