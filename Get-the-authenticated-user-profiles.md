@@ -1,4 +1,4 @@
-### 1) Retrieve the user profile(s) thanks to the web context and `ProfileManager`
+### 1) Retrieve the user profile(s) thanks to the `J2EContext` and `ProfileManager`
 
 You can get the profile of the authenticated user using `profileManager.get(true)` (`false` not to use the session, but only the current HTTP request).
 You can test if the user is authenticated using `profileManager.isAuthenticated()`.
@@ -18,7 +18,7 @@ The retrieved profile is at least a `CommonProfile`, from which you can retrieve
 FacebookProfile facebookProfile = (FacebookProfile) commonProfile;
 ```
 
-## 2) Retrieve the user profiles using the `WebSecurityHelper` or the `RestSecurityHelper`
+### 2) Retrieve the user profiles using the `WebSecurityHelper` or the `RestSecurityHelper`
 
 First, you must register the helpers components:
 
