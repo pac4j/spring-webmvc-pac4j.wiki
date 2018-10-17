@@ -18,7 +18,7 @@ The retrieved profile is at least a `CommonProfile`, from which you can retrieve
 FacebookProfile facebookProfile = (FacebookProfile) commonProfile;
 ```
 
-### 2) Retrieve the user profiles using the `WebSecurityHelper` or the `RestSecurityHelper`
+### 2) Retrieve the user profiles using the `UISecurityHelper` or the `WSSecurityHelper`
 
 First, you must register the helpers components:
 
@@ -32,30 +32,36 @@ or
 @Import(HelperConfig.class)
 ```
 
-Then, for a web application, you can inject the `WebSecurityHelper`:
+Then, for a web application, you can inject the `UISecurityHelper`:
 
 ```java
 @Autowired
-private WebSecurityHelper webSecurityHelper;
+private UISecurityHelper uiSecurityHelper;
 ```
 
-or for a REST API, you can inject the `RestSecurityHelper`:
+or for a web service, you can inject the `WSSecurityHelper`:
 
 ```java
 @Autowired
-private RestSecurityHelper restSecurityHelper;
+private WSSecurityHelper wsSecurityHelper;
 ```
 
-With the injected helper, you can get the user profile(s) (as well as the `J2EContext` and `ProfileManager`):
+With the injected helper, you can get the user profile(s) (as well as the `J2EContext` and `ProfileManager` if you need them):
+
+- `Optional<CommonProfile> getProfile()`
+- `List<CommonProfile>  getProfiles()`.
+
+
+**Example**:
 
 ```java
 @Autowired
-private WebSecurityHelper webSecurityHelper;
+private UISecurityHelper uiSecurityHelper;
 
 @RequestMapping("/index.html")
 public String index(final Map<String, Object> map) throws HttpAction {
-   map.put("profiles", webSecurityHelper.getProfiles());
-   final J2EContext context = webSecurityHelper.getJ2EContext();
+   map.put("profiles", uiSecurityHelper.getProfiles());
+   final J2EContext context = uiSecurityHelper.getJ2EContext();
    map.put("sessionId", context.getSessionStore().getOrCreateSessionId(context));
    return "index";
 }
