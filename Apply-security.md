@@ -1,4 +1,4 @@
-## 1) Protect URLs with the `SecurityInterceptor`
+## 1) Protect the URLs with the `SecurityInterceptor`
 
 You can protect (authentication + authorizations) the URLs of your Spring application by using the `SecurityInterceptor` and defining the appropriate mapping. It has the following behaviour:
 
@@ -64,7 +64,7 @@ public class SecurityConfig extends WebMvcConfigurerAdapter {
 ```
 
 
-## 2) Check the user roles using the `WebSecurityHelper` or the `RestSecurityHelper`
+## 2) Check the user roles using the `UISecurityHelper` or the `WSSecurityHelper`
 
 First, you must register the helpers components:
 
@@ -78,18 +78,18 @@ or
 @Import(HelperConfig.class)
 ```
 
-Then, for a web application, you can inject the `WebSecurityHelper`:
+Then, for a web application, you can inject the `UISecurityHelper`:
 
 ```java
 @Autowired
-private WebSecurityHelper webSecurityHelper;
+private UISecurityHelper uiSecurityHelper;
 ```
 
-or for a REST API, you can inject the `RestSecurityHelper`:
+or for a web service, you can inject the `WSSecurityHelper`:
 
 ```java
 @Autowired
-private RestSecurityHelper restSecurityHelper;
+private WSSecurityHelper wsSecurityHelper;
 ```
 
 With the injected helper, you can:
@@ -111,9 +111,9 @@ or
 @Import({HelperConfig.class, AnnotationConfig.class})
 ```
 
-Then, for a web application, you can use the `org.pac4j.springframework.annotation.web.RequireAnyRole` or the `org.pac4j.springframework.annotation.web.RequireAllRoles` annotations (`web` package).
+Then, for a web application, you can use the annotations in the `ui` package (for "User Interface"): `org.pac4j.springframework.annotation.ui.RequireAnyRole` or `org.pac4j.springframework.annotation.ui.RequireAllRoles`.
 
-Or for a REST API, you can use the `org.pac4j.springframework.annotation.rest.RequireAnyRole` or the `org.pac4j.springframework.annotation.rest.RequireAllRoles` annotations (`rest` package):
+Or for a web service, you can use the annotations in the `ws` package (for "Web Service"): `org.pac4j.springframework.annotation.ws.RequireAnyRole` or `org.pac4j.springframework.annotation.ws.RequireAllRoles`:
 
 ```java
 @RequestMapping("/facebookadmin/index.html")
