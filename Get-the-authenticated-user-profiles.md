@@ -1,4 +1,4 @@
-### 1) Retrieve the user profile(s) thanks to the `J2EContext` and `ProfileManager`
+### 1) Manually retrieve the user profile(s) thanks to the `J2EContext` and `ProfileManager`
 
 You can get the profile of the authenticated user using `profileManager.get(true)` (`false` not to use the session, but only the current HTTP request).
 You can test if the user is authenticated using `profileManager.isAuthenticated()`.
@@ -18,51 +18,28 @@ The retrieved profile is at least a `CommonProfile`, from which you can retrieve
 FacebookProfile facebookProfile = (FacebookProfile) commonProfile;
 ```
 
-### 2) Retrieve the user profiles using the `UISecurityHelper` or the `WSSecurityHelper`
+### 2) Automatically retrieve the user profile(s) thanks to the `ProfileManager`
 
-First, you must register the helpers components:
+First, you must register the components:
 
 ```java
-@ComponentScan(basePackages = "org.pac4j.springframework.helper")
+@ComponentScan(basePackages = "org.pac4j.springframework.component")
 ```
 
 or
 
 ```java
-@Import(HelperConfig.class)
+@Import(ComponentConfig.class)
 ```
 
-Then, for a web application, you can inject the `UISecurityHelper`:
+Then, you can inject the `ProfileManager` (and for other needs the `J2EContext`):
 
 ```java
 @Autowired
-private UISecurityHelper uiSecurityHelper;
+private ProfileManager profileManager;
 ```
 
-or for a web service, you can inject the `WSSecurityHelper`:
-
-```java
-@Autowired
-private WSSecurityHelper wsSecurityHelper;
-```
-
-With the injected helper, you can get the user profile(s) (as well as the `J2EContext` and `ProfileManager` if you need them):
+and retrieve the user profile(s) using this component:
 
 - `Optional<CommonProfile> getProfile()`
 - `List<CommonProfile>  getProfiles()`.
-
-
-**Example**:
-
-```java
-@Autowired
-private UISecurityHelper uiSecurityHelper;
-
-@RequestMapping("/index.html")
-public String index(final Map<String, Object> map) throws HttpAction {
-   map.put("profiles", uiSecurityHelper.getProfiles());
-   final J2EContext context = uiSecurityHelper.getJ2EContext();
-   map.put("sessionId", context.getSessionStore().getOrCreateSessionId(context));
-   return "index";
-}
-```
