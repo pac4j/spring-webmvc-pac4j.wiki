@@ -64,51 +64,18 @@ public class SecurityConfig extends WebMvcConfigurerAdapter {
 ```
 
 
-## 2) Check the user roles using the `UISecurityHelper` or the `WSSecurityHelper`
+## 2) Check the user roles via the `@RequireAnyRole` and the `@RequireAllRoles` annotations
 
-First, you must register the helpers components:
+First, you must register the annotations and the components:
 
 ```java
-@ComponentScan(basePackages = "org.pac4j.springframework.helper")
+@ComponentScan(basePackages = { "org.pac4j.springframework.annotation", "org.pac4j.springframework.component" })
 ```
 
 or
 
 ```java
-@Import(HelperConfig.class)
-```
-
-Then, for a web application, you can inject the `UISecurityHelper`:
-
-```java
-@Autowired
-private UISecurityHelper uiSecurityHelper;
-```
-
-or for a web service, you can inject the `WSSecurityHelper`:
-
-```java
-@Autowired
-private WSSecurityHelper wsSecurityHelper;
-```
-
-With the injected helper, you can:
-- check if the user is authenticated using the `isAuthenticated` method
-- check if the user has the appropriate roles using either the `requireAnyRole` method or the `requireAllRoles` method.
-
-
-## 3) Check the user roles via the `@RequireAnyRole` and the `@RequireAllRoles` annotations
-
-First, you must register the annotations and the helpers components:
-
-```java
-@ComponentScan(basePackages = { "org.pac4j.springframework.annotation", "org.pac4j.springframework.helper" })
-```
-
-or
-
-```java
-@Import({HelperConfig.class, AnnotationConfig.class})
+@Import({ComponentConfig.class, AnnotationConfig.class})
 ```
 
 Then, for a web application, you can use the annotations in the `ui` package (for "User Interface"): `org.pac4j.springframework.annotation.ui.RequireAnyRole` or `org.pac4j.springframework.annotation.ui.RequireAllRoles`.
