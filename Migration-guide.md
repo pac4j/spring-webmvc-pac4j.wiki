@@ -1,4 +1,10 @@
+### 2.0 -> 3.x
+
+Version 3.x of pac4j is now required.
+
 ### 1.1 -> 2.0
+
+Version 2.x of pac4j is now required.
 
 The `ApplicationLogoutController` has been renamed as `LogoutController` and now handles both the application and identity provider logouts.
 
