@@ -1,5 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**3.3.0**:
+- Add new constructors for the `SecurityInterceptor` with `Authorizer[]` and `Matcher[]` as inputs
+- Upgrade to pac4j v3.6.1
+
 **3.2.0**:
 - Upgrade to pac4j v3.3.0
 - The `RequireAnyRole` and `RequireAllRoles` annotations can be used to check the user roles
