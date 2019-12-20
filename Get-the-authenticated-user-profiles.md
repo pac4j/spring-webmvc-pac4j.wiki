@@ -32,7 +32,7 @@ or
 @Import(ComponentConfig.class)
 ```
 
-Then, you can inject the `ProfileManager` (and for other needs the `J2EContext`):
+Then, you can inject the `ProfileManager` (and for other needs the `JEEContext`):
 
 ```java
 @Autowired
