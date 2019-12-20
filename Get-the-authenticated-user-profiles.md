@@ -1,4 +1,4 @@
-### 1) Manually retrieve the user profile(s) thanks to the `J2EContext` and `ProfileManager`
+### 1) Manually retrieve the user profile(s) thanks to the `JEEContext` and `ProfileManager`
 
 You can get the profile of the authenticated user using `profileManager.get(true)` (`false` not to use the session, but only the current HTTP request).
 You can test if the user is authenticated using `profileManager.isAuthenticated()`.
