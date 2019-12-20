@@ -1,3 +1,7 @@
+### 3.x -> 4.x
+
+Version 4.x of pac4j is now required.
+
 ### 2.0 -> 3.x
 
 Version 3.x of pac4j is now required.
