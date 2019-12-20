@@ -1,5 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**4.0.0**:
+- Update to pac4j v4
+- Update to Spring Web MVC v5.2
+
 **3.3.0**:
 - Add new constructors for the `SecurityInterceptor` with `Authorizer[]` and `Matcher[]` as inputs
 - Upgrade to pac4j v3.6.1
