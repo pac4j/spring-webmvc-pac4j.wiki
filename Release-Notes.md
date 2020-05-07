@@ -2,6 +2,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **4.0.1**:
 - Update to pac4j v4.0.1
+- Can build a custom `WebContext` via a specific `WebContextFactory`
 
 **4.0.0**:
 - Update to pac4j v4
