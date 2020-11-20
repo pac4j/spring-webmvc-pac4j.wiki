@@ -1,24 +1,16 @@
-### 1) Manually retrieve the user profile(s) thanks to the `JEEContext` and `ProfileManager`
+You can get the profile(s) of the authenticated user using the `ProfileManager`.
 
-You can get the profile of the authenticated user using `profileManager.get(true)` (`false` not to use the session, but only the current HTTP request).
-You can test if the user is authenticated using `profileManager.isAuthenticated()`.
-You can get all the profiles of the authenticated user (if ever multiple ones are kept) using `profileManager.getAll(true)`.
+**>> Read the [documentation](http://www.pac4j.org/docs/profile-manager.html) of the `ProfileManager` component**.
 
 Example:
 
 ```java
-WebContext context = new J2EContext(request, response);
+WebContext context = new JEEContext(request, response);
 ProfileManager manager = new ProfileManager(context);
-Optional<CommonProfile> profile = manager.get(true);
+Optional<UserProfile> profile = manager.getProfile();
 ```
 
-The retrieved profile is at least a `CommonProfile`, from which you can retrieve the most common attributes that all profiles share. But you can also cast the user profile to the appropriate profile according to the provider used for authentication. For example, after a Facebook authentication:
-
-```java
-FacebookProfile facebookProfile = (FacebookProfile) commonProfile;
-```
-
-### 2) Automatically retrieve the user profile(s) thanks to the `ProfileManager`
+While you can build the `JEEContext` and the `ProfileManager`, you may also inject them.
 
 First, you must register the components:
 
@@ -32,14 +24,9 @@ or
 @Import(ComponentConfig.class)
 ```
 
-Then, you can inject the `ProfileManager` (and for other needs the `JEEContext`):
+Then, you can inject the `ProfileManager` (and the `JEEContext`):
 
 ```java
 @Autowired
 private ProfileManager profileManager;
 ```
-
-and retrieve the user profile(s) using this component:
-
-- `Optional<CommonProfile> getProfile()`
-- `List<CommonProfile>  getProfiles()`.
