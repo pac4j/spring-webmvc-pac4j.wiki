@@ -1,38 +1,8 @@
 ## 1) Protect the URLs with the `SecurityInterceptor`
 
-You can protect (authentication + authorizations) the URLs of your Spring application by using the `SecurityInterceptor` and defining the appropriate mapping. It has the following behaviour:
+You can protect (authentication + authorization) the URLs of your web application/services by using the `SecurityInterceptor`.
 
-1) If the HTTP request matches the `matchers` configuration (or no `matchers` are defined), the security is applied. Otherwise, the user is automatically granted access.
-
-2) First, if the user is not authenticated (no profile) and if some clients have been defined in the `clients` parameter, a login is tried for the direct clients.
-
-3) Then, if the user has a profile, authorizations are checked according to the `authorizers` configuration. If the authorizations are valid, the user is granted access. Otherwise, a 403 error page is displayed
-
-4) Finally, if the user is still not authenticated (no profile), he is redirected to the appropriate identity provider if the first defined client is an indirect one in the `clients` configuration. Otherwise, a 401 error page is displayed.
-
-
-The following parameters are available:
-
-1) `clients` (optional): the list of client names (separated by commas) used for authentication:
-- in all cases, this filter requires the user to be authenticated. Thus, if the `clients` is blank or not defined, the user must have been previously authenticated
-- if the `client_name` request parameter is provided, only this client (if it exists in the `clients`) is selected.
-
-2) `authorizers` (optional): the list of authorizer names (separated by commas) used to check authorizations:
-- if the `authorizers` is blank or not defined, no authorization is checked and only the `csrfCheck` authorizer is applied
-- the following authorizers are available by default (without defining them in the configuration):
-  * `isFullyAuthenticated` to check if the user is authenticated but not remembered, `isRemembered` for a remembered user, `isAnonymous` to ensure the user is not authenticated, `isAuthenticated` to ensure the user is authenticated (not necessary by default unless you use the `AnonymousClient`)
-  * `csrfCheck` to check that the CSRF token has been sent as the `pac4jCsrfToken` header or parameter in a POST request.
-
-3) `matchers` (optional): the list of matcher names (separated by commas) that the request must satisfy to check authentication/authorizations:
-- if the `matchers` is blank or not defined, it is satisfied and the `securityHeaders,csrfToken` matchers are applied
-- the following matchers are available by default (without defining them in the configuration):
-  * `hsts` to use the `StrictTransportSecurityMatcher` authorizer, `nosniff` for `XContentTypeOptionsMatcher`, `noframe` for `XFrameOptionsMatcher`, `xssprotection` for `XSSProtectionMatcher`, `nocache` for `CacheControlMatcher` or `securityHeaders` for the five previous authorizers
-  * `csrfToken` to use the `CsrfTokenGeneratorMatcher` with the `DefaultCsrfTokenGenerator` (it generates a CSRF token and saves it as the `pac4jCsrfToken` request attribute and in the `pac4jCsrfToken` cookie)
-  * `allowAjaxRequests` to allow CORS requests
-  * `get`, `put`, `post`, `delete` to allow the associated HTTP methods.
-
-4) `multiProfile` (optional): it indicates whether multiple authentications (and thus multiple profiles) must be kept at the same time (`false` by default).
-
+**>> Read the [documentation](http://www.pac4j.org/docs/security-filter.html) to understand its behavior and the available options.**
 
 #### Spring context file:
 
@@ -68,6 +38,7 @@ public class SecurityConfig extends WebMvcConfigurerAdapter {
 
 ```
 
+The default internal components of the `SecurityInterceptor` are: `JEESessionStore.INSTANCE`, `JEEHttpActionAdapter.INSTANCE`, `DefaultSecurityLogic.INSTANCE` and `JEEContextFactory.INSTANCE`.
 
 ## 2) Check the user roles via the `@RequireAnyRole` and the `@RequireAllRoles` annotations
 
@@ -83,9 +54,7 @@ or
 @Import({ComponentConfig.class, AnnotationConfig.class})
 ```
 
-Then, for a web application, you can use the annotations in the `ui` package (for "User Interface"): `org.pac4j.springframework.annotation.ui.RequireAnyRole` or `org.pac4j.springframework.annotation.ui.RequireAllRoles`.
-
-Or for a web service, you can use the annotations in the `ws` package (for "Web Service"): `org.pac4j.springframework.annotation.ws.RequireAnyRole` or `org.pac4j.springframework.annotation.ws.RequireAllRoles`:
+Then, you can use the `org.pac4j.springframework.annotation.RequireAnyRole` or `org.pac4j.springframework.annotation.RequireAllRoles` annotations:
 
 ```java
 @RequestMapping("/facebookadmin/index.html")
