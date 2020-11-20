@@ -1,5 +1,11 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**5.0.0**:
+- Update to pac4j v5
+- Update to Java 11
+- Update to Spring Web MVC 5.3
+- Merged the `*.annotation.ui.RequireX` and `*.annotation.ws.RequireX` annotations into the ``*.annotation.RequireX` annotations
+
 **4.0.1**:
 - Update to pac4j v4.0.1
 - Can build a custom `WebContext` via a specific `WebContextFactory`
