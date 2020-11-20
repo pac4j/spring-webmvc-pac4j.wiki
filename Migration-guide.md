@@ -1,3 +1,11 @@
+### -> 5.x
+
+Version 5.x of pac4j is now required. JDK 11 is required too.
+
+The annotations: `org.pac4j.springframework.annotation.ui.RequireAnyRole` and `org.pac4j.springframework.annotation.ws.RequireAnyRole` are merged into the annotation: `org.pac4j.springframework.annotation.RequireAnyRole`.
+
+The annotations: `org.pac4j.springframework.annotation.ui.RequireAllRoles` and `org.pac4j.springframework.annotation.ws.RequireAllRoles` are merged into the annotation: `org.pac4j.springframework.annotation.RequireAllRoles`.
+
 ### 3.x -> 4.x
 
 Version 4.x of pac4j is now required.
