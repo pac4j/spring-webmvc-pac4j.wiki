@@ -2,6 +2,8 @@
 
 Version 5.x of pac4j is now required. JDK 11 is required too.
 
+The `multiProfile` and `saveInSession` options are now removed from the filters and handled at the `Client` level.
+
 The annotations: `org.pac4j.springframework.annotation.ui.RequireAnyRole` and `org.pac4j.springframework.annotation.ws.RequireAnyRole` are merged into the annotation: `org.pac4j.springframework.annotation.RequireAnyRole`.
 
 The annotations: `org.pac4j.springframework.annotation.ui.RequireAllRoles` and `org.pac4j.springframework.annotation.ws.RequireAllRoles` are merged into the annotation: `org.pac4j.springframework.annotation.RequireAllRoles`.
