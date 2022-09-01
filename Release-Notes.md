@@ -1,7 +1,7 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
 **6.1.0**:
-- Advanced constructor for the "SecurityInterceptor"
+- Advanced builder for the "SecurityInterceptor"
 
 **6.0.3**:
 - Upgrade to pac4j v5.4.3 and Spring 5.3.19 (https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement)
