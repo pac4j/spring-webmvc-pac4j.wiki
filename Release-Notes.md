@@ -2,6 +2,7 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 
 **6.1.0**:
 - Advanced builder for the "SecurityInterceptor"
+- Use `SessionStoreFactory` capability
 
 **6.0.3**:
 - Upgrade to pac4j v5.4.3 and Spring 5.3.19 (https://spring.io/blog/2022/03/31/spring-framework-rce-early-announcement)
