@@ -38,6 +38,9 @@ public class SecurityConfig extends WebMvcConfigurerAdapter {
 
 ```
 
+Notice that you can also use the smart builder (which accepts almost any parameter type and number): `SecurityInterceptor.build(config,
+            "FacebookClient", new CustomAuthorizer());`.
+
 The default internal components of the `SecurityInterceptor` are: `JEESessionStore.INSTANCE`, `JEEHttpActionAdapter.INSTANCE`, `DefaultSecurityLogic.INSTANCE` and `JEEContextFactory.INSTANCE`.
 
 ## 2) Check the user roles via the `@RequireAnyRole` and the `@RequireAllRoles` annotations
