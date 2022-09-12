@@ -1,3 +1,7 @@
+### -> 7.x
+
+Spring framework 6 and JDK 17 are now required.
+
 ### -> 6.x
 
 The `pac4j-javaee` artifact is pulled instead of the `pac4j-jee` artifact: JEE components are now in the `org.pac4j.jee` package.
