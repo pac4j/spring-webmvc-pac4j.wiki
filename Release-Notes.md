@@ -3,6 +3,9 @@ See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as w
 **7.0.0**:
 - Upgrade to JDK 17 and Spring 6
 
+**6.2.0**:
+- Improve the smart builder for the "SecurityInterceptor"
+
 **6.1.0**:
 - Advanced builder for the "SecurityInterceptor"
 - Use `SessionStoreFactory` capability
