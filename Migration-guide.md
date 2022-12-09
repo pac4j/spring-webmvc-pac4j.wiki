@@ -1,6 +1,10 @@
+### -> 8.x
+
+Customisations of the security interceptor and controllers are done via the `Config` component only.
+
 ### -> 7.x
 
-Spring framework 6 and JDK 17 are now required.
+Spring framework 6 and JDK 17 are now required. The `pac4j-jakartaee` artifact is pulled instead of the `pac4j-javaee` artifact.
 
 ### -> 6.x
 
