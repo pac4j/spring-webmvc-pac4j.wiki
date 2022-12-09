@@ -18,4 +18,3 @@ The `CallbackController` must be defined by class scanning:
 @ComponentScan(basePackages = "org.pac4j.springframework.web")
 ```
 
-The default internal components of the `CallbackController` are: `JEESessionStore.INSTANCE`, `JEEHttpActionAdapter.INSTANCE`, `DefaultCallbackLogic.INSTANCE` and `JEEContextFactory.INSTANCE`.
