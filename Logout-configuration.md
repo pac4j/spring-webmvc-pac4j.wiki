@@ -18,4 +18,3 @@ The `LogoutController` must be defined by classpath scanning:
 @ComponentScan(basePackages = "org.pac4j.springframework.web")
 ```
 
-The default internal components of the `LogoutController` are: `JEESessionStore.INSTANCE`, `JEEHttpActionAdapter.INSTANCE`, `DefaultLogoutLogic.INSTANCE` and `JEEContextFactory.INSTANCE`.
