@@ -1,5 +1,7 @@
 ### -> 8.x
 
+Version 6.x of pac4j is now required.
+
 Customisations of the security interceptor and controllers are done via the `Config` component only.
 
 ### -> 7.x
