@@ -1,6 +1,9 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
-**8.0.0**:
+**8.0.2**:
+- Fix two bugs (`ProfileManager` initialization, default logout URL)
+- Syntactic sugar with `Pac4jSecurityConfig`
+
 **8.0.0**:
 - Update to pac4j v6
 
