@@ -4,6 +4,8 @@ Version 6.x of pac4j is now required.
 
 Customisations of the security interceptor and controllers are done via the `Config` component only.
 
+Spring 6 has been upgraded to Spring 7, but this should not change anything in your applications. It's a matter of pulled dependencies that should be overriden by your own dependencies.
+
 ### -> 7.x
 
 Spring framework 6 and JDK 17 are now required. The `pac4j-jakartaee` artifact is pulled instead of the `pac4j-javaee` artifact.
