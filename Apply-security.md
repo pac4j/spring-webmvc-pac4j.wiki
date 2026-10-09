@@ -64,3 +64,5 @@ public String facebookadmin(final Map<String, Object> map) {
     return protectedIndex(map);
 }
 ```
+
+If the user is not authenticated, a 401 response is returned; if the user is authenticated but does not have the required roles, a 403 response is returned (by the `DefaultHttpActionExceptionResolver`). You can still handle the `UnauthorizedAction` and `ForbiddenAction` exceptions yourself via an `@ExceptionHandler` method, which keeps precedence.

@@ -1,5 +1,11 @@
 See the [pac4j release notes](http://www.pac4j.org/docs/release-notes.html) as well.
 
+**8.0.4**:
+- Fix the `/callback/{cn}` mapping which ignored the `pac4j.callback.path` property
+- The `@RequireAnyRole` and `@RequireAllRoles` annotations now produce 401/403 responses by default (`DefaultHttpActionExceptionResolver`)
+- `Pac4jSecurityConfig.config()` is a bean by default: no need to annotate it with `@Bean` in the subclass
+- A missing `Config` bean now fails at startup
+
 **8.0.3**:
 - Improve `Pac4jSecurityConfig` with `addSecurityWithConfig`
 
